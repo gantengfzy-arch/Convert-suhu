@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Penghitung suhu</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+    <h3>Konversi suhu</h3>
+    <select id="pilihsuhu">
+        <option value="farenhaid">Farenhaid</option>
+        <option value="Celsius">Celsius</option>
+        <option value="Reamur">Reamur</option>
+        <option value="Kelvin">Kelvin</option>
+    </select>
+    </div>
+    <div class="input">
+        <input type="number" id="inputsuhu" placeholder="masukkan suhu">
+        <button onclick="conversi()">Konversi</button>
+    </div>
+    <p id="hasil"></p>
+    <footer>
+        <p>Dibuat oleh <strong>Kelompok 2</strong></p>
+        <ul>
+            <li>Fauzi</li>
+            <li>Nafis</li>
+            <li>Riski</li>
+            <li>Dewi</li>
+            <li>Imroatul</li>
+            <li>Shela</li>
+        </ul>
+    </footer>
+    <script>
+        function conversi() {
+             const nilai = parseFloat(document.getElementById("inputsuhu").value);
+             const jenis = document.getElementById("pilihsuhu").value;
+             const hasil = document.getElementById("hasil");
+
+        if (isNaN(nilai)) {
+          hasil.innerHTML = "Masukkan suhu dulu bro!";
+        return;
+        }
+
+         let output = "";
+        if (jenis === "farenhaid") {
+     
+        const celsius = (nilai - 32) * 5/9;
+        output = `${nilai}° Fahrenheit = ${celsius.toFixed(2)}° Celsius`;
+      
+       } else if (jenis === "Celsius") {
+
+       const fahrenheit = (nilai * 9/5) + 32;
+       output = `${nilai}° Celsius = ${fahrenheit.toFixed(2)}° Fahrenheit`;
+    
+      } else if (jenis === "Kelvin") {
+     
+      const celsius = nilai - 273.15;
+      output = `${nilai}° Kelvin = ${celsius.toFixed(2)}° Celsius`;
+    }
+
+    else if (jenis === "Reamur") {
+      const celsius = nilai * 5/4;
+      output = `${nilai}° Reamur = ${celsius.toFixed(2)}° Celsius`;
+    }
+
+    
+    hasil.innerHTML = output;
+  }
+    </script>
+</body>
+</html>
